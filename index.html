@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Advanced Calculator - JSPD2</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <h2>Day 2 - JavaScript Project - Wisdom Sambo</h2>
+    <div class="calculator">
+      <div class="display" id="display">0</div>
+      <div class="buttons">
+        <button class="clear" id="clear">CE</button>
+        <button>(</button>
+        <button>)</button>
+        <button class="operator">/</button>
+
+        <button>7</button>
+        <button>8</button>
+        <button>9</button>
+        <button class="operator">*</button>
+
+        <button>4</button>
+        <button>5</button>
+        <button>6</button>
+        <button class="operator">-</button>
+
+        <button>1</button>
+        <button>2</button>
+        <button>3</button>
+        <button class="operator">+</button>
+
+        <button class="zero">0</button>
+        <button>.</button>
+        <button class="equal">=</button>
+      </div>
+      <footer>Advanced Calculator</footer>
+    </div>
+
+    <script>
+      const display = document.getElementById("display");
+const buttons = document.querySelectorAll("button");
+
+let curentInput = "";
+
+
+buttons.forEach((button) =>{
+    button.addEventListener("click", () =>{
+        const value = button.textContent;
+        console.log(value);
+
+        if (value === "CE") {
+            display.textContent = "0";
+            curentInput = "";
+        } else if (value === "=") {
+            try {
+                let result = eval(curentInput);
+                display.textContent = result;
+                // curentInput = "";
+            } catch {
+                display.textContent = "Error";
+                curentInput = "";
+            }
+        } else { 
+            if (display.textContent === "0") {
+                curentInput = value;
+        }else{
+            curentInput += value;
+        }
+        console.log(curentInput);
+        display.textContent = curentInput;
+  }
+}
+    )
+
+}
+)
+
+
+
+    </script>
+  </body>
+</html>
